@@ -35,7 +35,8 @@ install_welcome() {
     # Add to shell config
     echo "" >> "$config_file"
     echo "$MARKER" >> "$config_file"
-    echo "if [ -f \"$WELCOME_SCRIPT\" ]; then" >> "$config_file"
+    # Only in interactive shells: output from .bashrc breaks SFTP and remote commands
+    echo "if [[ \$- == *i* ]] && [ -f \"$WELCOME_SCRIPT\" ]; then" >> "$config_file"
     echo "    source \"$WELCOME_SCRIPT\"" >> "$config_file"
     echo "fi" >> "$config_file"
     echo "$MARKER END" >> "$config_file"
